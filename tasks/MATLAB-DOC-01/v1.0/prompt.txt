@@ -1,0 +1,74 @@
+Write a MATLAB function help block for the function shown below.
+
+Requirements:
+- Return only the comment block that would go immediately after the function declaration. Every line must start with %. Do not return the function declaration, implementation, Markdown fences, or surrounding prose.
+- Begin with COMPUTE_FLUORESCENCE_STATS and a short summary.
+- Document calling syntax, supported inputs, the optional trim setting and its default, output shape, column order, and numeric type.
+- Explain which pixels contribute to each frame's statistics. Include relevant prerequisites/dependencies, chunked HDF5 processing, and console output.
+- Include one short, self-contained usage example. If it states expected values, they must match the code.
+- Describe only behavior supported by the supplied code. Do not promise validation, extra statistics, string-scalar support, or behavior of unseen helper implementations.
+- Assume normal, nonempty movie data and valid arguments. Mention practical preconditions where useful without inventing custom error handling.
+- Do not change or repair the function. Do not browse external sources or use tools. You have all the source code supplied for this task.
+
+The existing function help has been removed. Inline implementation comments remain.
+
+SOURCE:
+function F = compute_fluorescence_stats(M, varargin)
+
+trim = 0;
+if ~isempty(varargin)
+    for k = 1:length(varargin)
+        switch lower(varargin{k})
+            case 'trim' % Trim borders
+                trim = varargin{k+1};
+        end
+    end
+end
+
+if (ischar(M)) % 'M' is the name of a HDF5 file
+    [movie_size, ~] = get_movie_info(M);
+    num_frames = movie_size(3);
+    
+    F = zeros(num_frames, 3, 'single');
+    
+    chunk_size = 2500;
+    [frame_chunks, num_chunks] = make_frame_chunks(num_frames, chunk_size);
+    
+    write_idx = 0;
+    for chunk_idx = 1:num_chunks
+        fprintf('%s: Examining chunk %d of %d from %s...\n',...
+            datestr(now), chunk_idx, num_chunks, M);
+        
+        M_chunk = load_movie_from_hdf5(M, frame_chunks(chunk_idx,:));
+        
+        for k = 1:size(M_chunk,3)
+            write_idx = write_idx + 1;
+            m = M_chunk((1+trim):(end-trim),...
+                  (1+trim):(end-trim),...
+                  k);
+            m = single(m(:));
+            F(write_idx,:) = [min(m) mean(m) max(m)];
+        end
+    end
+    fprintf('%s: Done!\n', datestr(now));
+else % 'M' is the movie matrix itself
+    num_frames = size(M,3);
+    
+    F = zeros(size(M,3), 3, 'single');
+    
+    for frame_idx = 1:num_frames
+        if (mod(frame_idx,2500)==0)
+            fprintf('%s: Frames %d of %d examined...\n',...
+                datestr(now), frame_idx, num_frames);
+        end
+        m = M((1+trim):(end-trim),...
+              (1+trim):(end-trim),...
+               frame_idx);
+        m = single(m(:));
+        F(frame_idx,:) = [min(m) mean(m) max(m)];
+    end
+end
+
+
+
+
