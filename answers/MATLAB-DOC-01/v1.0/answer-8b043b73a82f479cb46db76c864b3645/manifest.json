@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "answer_id": "answer-8b043b73a82f479cb46db76c864b3645",
+  "task": {
+    "id": "MATLAB-DOC-01",
+    "version": "v1.0",
+    "repository": "https://github.com/kimtonyhyun/local-ai-evaluation",
+    "commit": "11f14a494217ed5790e03d1fa74070e62578c8b9912ed4ded3ff9d86c9f0e973"
+  },
+  "grading_instructions_id": "DOC01-JUDGE-v1.0",
+  "completion": {
+    "finish_reason": "stop",
+    "truncated": false
+  },
+  "judge_file_allowlist": [
+    "answers/MATLAB-DOC-01/v1.0/answer-8b043b73a82f479cb46db76c864b3645/manifest.json",
+    "tasks/MATLAB-DOC-01/v1.0/prompt.txt",
+    "tasks/MATLAB-DOC-01/v1.0/source/compute_fluorescence_stats.m",
+    "tasks/MATLAB-DOC-01/v1.0/rubric.md",
+    "grading/MATLAB-DOC-01/v1.0/judge-prompt.txt",
+    "answers/MATLAB-DOC-01/v1.0/answer-8b043b73a82f479cb46db76c864b3645/answer.txt"
+  ],
+  "files": [
+    {
+      "role": "task_prompt",
+      "path": "tasks/MATLAB-DOC-01/v1.0/prompt.txt",
+      "sha256": "ad0484198847fcbbf22245adc919bf8025d677946570bbb1fbe625efd11a301a"
+    },
+    {
+      "role": "corrected_source",
+      "path": "tasks/MATLAB-DOC-01/v1.0/source/compute_fluorescence_stats.m",
+      "sha256": "9279aa75920a2253033eddb46594c6c74b7b7742c47f6ea5271b0ed332cf6239"
+    },
+    {
+      "role": "rubric",
+      "path": "tasks/MATLAB-DOC-01/v1.0/rubric.md",
+      "sha256": "c638cf0b0c5f27e78e03664c4111f37c8a32876b8221bbde1b29bcdb6a4b8b8a"
+    },
+    {
+      "role": "grading_instructions",
+      "path": "grading/MATLAB-DOC-01/v1.0/judge-prompt.txt",
+      "sha256": "12ba40e7016a42463ee6f09e2f3817f585c4e0153f80b185ab6357efa680c424"
+    },
+    {
+      "role": "candidate_answer",
+      "path": "answers/MATLAB-DOC-01/v1.0/answer-8b043b73a82f479cb46db76c864b3645/answer.txt",
+      "sha256": "f39020a401e9694eec41844cdeda3a4898504f6aa4dbb985a5c528ca436375e2"
+    }
+  ]
+}
