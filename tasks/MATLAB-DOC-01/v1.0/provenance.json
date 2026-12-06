@@ -1,0 +1,20 @@
+{
+  "task_id": "MATLAB-DOC-01",
+  "task_version": "1.0",
+  "source_repository": "kimtonyhyun/analysis",
+  "source_commit": "8169afe0e025fc683a4e28997d7e31f2dfce4d95",
+  "source_path": "image_op/compute_fluorescence_stats.m",
+  "source_url": "https://github.com/kimtonyhyun/analysis/blob/8169afe0e025fc683a4e28997d7e31f2dfce4d95/image_op/compute_fluorescence_stats.m",
+  "model_input_files": [
+    "prompt.txt"
+  ],
+  "prompt_sha256": "ad0484198847fcbbf22245adc919bf8025d677946570bbb1fbe625efd11a301a",
+  "evaluation": "manual rubric; static source review; no MATLAB runtime validation",
+  "upstream_source_blob_sha1": "3015d3f1b729888c7a9e156ea72a2fb48759eca4",
+  "upstream_source_sha256": "936a4a81d96943576767d7a368da3419ccdb8091d41cae0ae60a7770182bf855",
+  "benchmark_source_sha256": "9279aa75920a2253033eddb46594c6c74b7b7742c47f6ea5271b0ed332cf6239",
+  "transformations": [
+    "In the benchmark source, replace only the HDF5 branch's F = zeros(size(M,3), 3, 'single'); with F = zeros(num_frames, 3, 'single');. The array-input branch and all other source bytes are unchanged.",
+    "To compose prompt.txt, remove benchmark source lines 2 through 7 (contiguous help comments following the declaration); preserve all remaining benchmark source bytes."
+  ]
+}
