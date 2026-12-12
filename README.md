@@ -10,7 +10,7 @@ Public, versioned tasks and anonymous candidate answers for independent evaluati
 
 Assign the next unused four-digit task number at adoption. Keep language and category in the description. Record the version separately and never reassign an ID. Use `tasks/TASKNNNN/vX.Y/` for new releases and `answers/TASKNNNN/vX.Y/` for new packages.
 
-TASK0001 v1.0 is the existing MATLAB-DOC-01 v1.0 release. Its original files and historical answer paths retain the published name. Both names refer to one task.
+TASK0001 v1.0 is the existing MATLAB-DOC-01 v1.0 release. The original task commit and the unchanged rubric and grading instructions use the historical name. The task, grading and answer directories now use TASK0001. For historical links, use the commit at which they were recorded.
 
 Task packages contain the permitted model input, reviewer source, rubric, provenance, and checksums. For TASK0001, send only `prompt.txt` to the generating model; the other files are held out from that request.
 
@@ -18,10 +18,10 @@ Task packages contain the permitted model input, reviewer source, rubric, proven
 
 | Task | Answer package |
 | --- | --- |
-| MATLAB-DOC-01 v1.0 | [answer-0a5ceee95cd84888b6e6b9c0f05e1e40](answers/MATLAB-DOC-01/v1.0/answer-0a5ceee95cd84888b6e6b9c0f05e1e40/README.md) |
-| MATLAB-DOC-01 v1.0 | [answer-57b9fb5ff6684460a90f2e0b572739bc](answers/MATLAB-DOC-01/v1.0/answer-57b9fb5ff6684460a90f2e0b572739bc/README.md) |
-| MATLAB-DOC-01 v1.0 | [answer-8b043b73a82f479cb46db76c864b3645](answers/MATLAB-DOC-01/v1.0/answer-8b043b73a82f479cb46db76c864b3645/README.md) |
-| MATLAB-DOC-01 v1.0 | [answer-be29d087de754ed0b353b611694ff42a](answers/MATLAB-DOC-01/v1.0/answer-be29d087de754ed0b353b611694ff42a/README.md) |
+| TASK0001 v1.0 | [answer-0a5ceee95cd84888b6e6b9c0f05e1e40](answers/TASK0001/v1.0/answer-0a5ceee95cd84888b6e6b9c0f05e1e40/README.md) |
+| TASK0001 v1.0 | [answer-57b9fb5ff6684460a90f2e0b572739bc](answers/TASK0001/v1.0/answer-57b9fb5ff6684460a90f2e0b572739bc/README.md) |
+| TASK0001 v1.0 | [answer-8b043b73a82f479cb46db76c864b3645](answers/TASK0001/v1.0/answer-8b043b73a82f479cb46db76c864b3645/README.md) |
+| TASK0001 v1.0 | [answer-be29d087de754ed0b353b611694ff42a](answers/TASK0001/v1.0/answer-be29d087de754ed0b353b611694ff42a/README.md) |
 
 ## Independent assessment
 
