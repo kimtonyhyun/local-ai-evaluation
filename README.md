@@ -6,9 +6,13 @@ Public, versioned tasks and anonymous candidate answers for independent evaluati
 
 | Task | Version | Purpose |
 | --- | --- | --- |
-| [MATLAB-DOC-01](tasks/MATLAB-DOC-01/v1.0/README.md) | v1.0 | Write a MATLAB help block for a fluorescence-statistics function. |
+| [TASK0001](tasks/TASK0001/v1.0/README.md) | v1.0 | Write a MATLAB help block for a fluorescence-statistics function. |
 
-Task packages contain the permitted model input, reviewer source, rubric, provenance, and checksums. For DOC-01, send only `prompt.txt` to the generating model; the other files are held out from that request.
+Assign the next unused four-digit task number at adoption. Keep language and category in the description. Record the version separately and never reassign an ID. Use `tasks/TASKNNNN/vX.Y/` for new releases and `answers/TASKNNNN/vX.Y/` for new packages.
+
+TASK0001 v1.0 is the existing MATLAB-DOC-01 v1.0 release. Its original files and historical answer paths retain the published name. Both names refer to one task.
+
+Task packages contain the permitted model input, reviewer source, rubric, provenance, and checksums. For TASK0001, send only `prompt.txt` to the generating model; the other files are held out from that request.
 
 ## Anonymous answers
 
