@@ -1,4 +1,6 @@
-# MATLAB-DOC-01 v1.0
+# TASK0001 v1.0
+
+This release was originally published as MATLAB-DOC-01 v1.0. The identifier and directory names changed. The prompt, source snapshot, rubric and grading instructions retain their original bytes.
 
 Write a MATLAB help block for one short fluorescence-statistics function. This is a single-request documentation benchmark assessed against code-grounded criteria.
 
@@ -32,12 +34,12 @@ From the repository root:
 
 ```bash
 (
-  cd tasks/MATLAB-DOC-01/v1.0
+  cd tasks/TASK0001/v1.0
   sha256sum --check SHA256SUMS
 )
 ```
 
-The prompt, corrected source, provenance, and rubric are unchanged from the adopted v1.0 task. This public-facing README replaces implementation-specific run examples with neutral instructions; only its entry in `SHA256SUMS` changes. This documentation maintenance does not change the benchmark input or scoring criteria.
+The only change in `provenance.json` is the task ID. The checksums for that file and this README reflect the rename.
 
 ## Evaluation limits and validation status
 

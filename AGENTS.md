@@ -19,7 +19,7 @@ These instructions apply throughout this public repository.
 
 ## Task integrity
 
-- Give tasks stable IDs and explicit versions. Preserve adopted model prompts, input snapshots, provenance, and rubrics byte for byte; changes affecting task meaning or comparability require a new version.
+- Assign sequential `TASKNNNN` IDs at adoption and record versions separately. Use the same ID under tasks, grading and answers. See the [task catalog](README.md#tasks) for historical release names. Preserve adopted model prompts, input snapshots, provenance, and rubrics byte for byte; changes affecting task meaning or comparability require a new version.
 - Documentation-only maintenance may clarify instructions or repair links without changing the task version. Document the scope and update checksums only for changed documentation; preserve unchanged task-file checksums.
 - Keep source attribution, corrections, and prompt transformations explicit. Validate provenance and hashes against the actual bytes.
 - Generating models receive only the permitted input files. Repository visibility does not authorize adding rubrics, graders, expected answers, or held-out documentation to their requests.

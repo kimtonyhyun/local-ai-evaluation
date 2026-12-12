@@ -1,21 +1,21 @@
-# Anonymous MATLAB-DOC-01 answer
+# Anonymous TASK0001 answer
 
-Answer ID: `answer-8b043b73a82f479cb46db76c864b3645`
+Answer ID: `answer-0a5ceee95cd84888b6e6b9c0f05e1e40`
 
-This package preserves the original answer text for MATLAB-DOC-01 v1.0. The manifest pins the task revision, declares completion metadata, and lists the exact files supplied for judging.
+This package preserves the original answer text for TASK0001 v1.0. The manifest pins the original task revision (published as MATLAB-DOC-01 v1.0), declares completion metadata, and lists the exact files supplied for judging.
 
 ## Review the package
 
 - [Original answer](answer.txt)
 - [Manifest and judge file allowlist](manifest.json)
-- [Grading instructions](../../../../grading/MATLAB-DOC-01/v1.0/judge-prompt.txt)
-- [Task rubric](../../../../tasks/MATLAB-DOC-01/v1.0/rubric.md)
-- [Corrected source](../../../../tasks/MATLAB-DOC-01/v1.0/source/compute_fluorescence_stats.m)
+- [Grading instructions](../../../../grading/TASK0001/v1.0/judge-prompt.txt)
+- [Task rubric](../../../../tasks/TASK0001/v1.0/rubric.md)
+- [Corrected source](../../../../tasks/TASK0001/v1.0/source/compute_fluorescence_stats.m)
 
 From the repository root, verify the declared file hashes:
 
 ```bash
-sha256sum --check answers/MATLAB-DOC-01/v1.0/answer-8b043b73a82f479cb46db76c864b3645/SHA256SUMS
+sha256sum --check answers/TASK0001/v1.0/answer-0a5ceee95cd84888b6e6b9c0f05e1e40/SHA256SUMS
 ```
 
 The checksum paths are relative to the repository root. The task input, source, and rubric retain their adopted bytes.
@@ -27,9 +27,9 @@ Use a fresh judging context. Replace `<PACKAGE_COMMIT>` below with the full revi
 ```text
 In https://github.com/kimtonyhyun/local-ai-evaluation at commit <PACKAGE_COMMIT>,
 assess the anonymous candidate described by:
-answers/MATLAB-DOC-01/v1.0/answer-8b043b73a82f479cb46db76c864b3645/manifest.json
+answers/TASK0001/v1.0/answer-0a5ceee95cd84888b6e6b9c0f05e1e40/manifest.json
 
-Follow grading/MATLAB-DOC-01/v1.0/judge-prompt.txt.
+Follow grading/TASK0001/v1.0/judge-prompt.txt.
 Read only the manifest's judge_file_allowlist at that exact commit.
 Return the assessment privately in this conversation.
 ```
