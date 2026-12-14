@@ -1,0 +1,42 @@
+% COMPUTE_FLUORESCENCE_STATS Compute per-frame min, mean, and max fluorescence statistics.
+%
+%   F = compute_fluorescence_stats(M) computes the minimum, mean, and maximum
+%   fluorescence intensity for each frame of a movie dataset.
+%
+%   F = compute_fluorescence_stats(M, 'trim', N) removes N pixels from each
+%   border of every frame before computing statistics. The default trim value
+%   is 0.
+%
+%   Inputs:
+%       M       - A 3D numeric array (H x W x Frames) or a character vector
+%                 specifying the path to an HDF5 file containing the movie.
+%       'trim'  - Optional. A non-negative integer specifying the number of
+%                 border pixels to exclude from the calculation. Default: 0.
+%
+%   Output:
+%       F       - A num_frames-by-3 matrix of type 'single'.
+%                 Column 1: Minimum intensity per frame.
+%                 Column 2: Mean intensity per frame.
+%                 Column 3: Maximum intensity per frame.
+%
+%   Description:
+%       This function iterates through the third dimension of M (frames). If M
+%       is a string, the function assumes chunked HDF5 processing using helper
+%       functions (get_movie_info, make_frame_chunks, load_movie_from_hdf5) to
+%       load data in chunks of 2500 frames. If M is an array, it processes
+%       frames directly in memory.
+%       
+%       For each frame, the function optionally trims the borders defined by
+%       'trim', flattens the remaining pixels into a column vector, converts
+%       them to single precision, and calculates the min, mean, and max.
+%       
+%       Progress updates are printed to the console using fprintf.
+%
+%   Example:
+%       % Create a dummy 10x10x5 movie
+%       movie = rand(10, 10, 5);
+%       % Calculate stats with a 1-pixel border trim
+%       stats = compute_fluorescence_stats(movie, 'trim', 1);
+%       % stats is a 5x3 single matrix
+%
+%   See also: load_movie_from_hdf5, get_movie_info, make_frame_chunks
