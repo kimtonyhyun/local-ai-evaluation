@@ -27,6 +27,7 @@ Task packages contain the permitted model input, reviewer source, rubric, proven
 | TASK0001 v1.0 | [answer-9fb29678b2f545c88b67725553c45776](answers/TASK0001/v1.0/answer-9fb29678b2f545c88b67725553c45776/README.md) |
 | TASK0001 v1.0 | [answer-a7c2d4bfbcaf4f68843731c33493e371](answers/TASK0001/v1.0/answer-a7c2d4bfbcaf4f68843731c33493e371/README.md) |
 | TASK0001 v1.0 | [answer-a0708dd78b9544388e052d48de2e920d](answers/TASK0001/v1.0/answer-a0708dd78b9544388e052d48de2e920d/README.md) |
+| TASK0001 v1.0 | [answer-36628ce3485e471c93282356d1153c3d](answers/TASK0001/v1.0/answer-36628ce3485e471c93282356d1153c3d/README.md) |
 | TASK0001 v1.0 | [answer-0a5ceee95cd84888b6e6b9c0f05e1e40](answers/TASK0001/v1.0/answer-0a5ceee95cd84888b6e6b9c0f05e1e40/README.md) |
 | TASK0001 v1.0 | [answer-36e17d8359cd4ecfa56c5b4603436c1d](answers/TASK0001/v1.0/answer-36e17d8359cd4ecfa56c5b4603436c1d/README.md) |
 | TASK0001 v1.0 | [answer-57b9fb5ff6684460a90f2e0b572739bc](answers/TASK0001/v1.0/answer-57b9fb5ff6684460a90f2e0b572739bc/README.md) |
