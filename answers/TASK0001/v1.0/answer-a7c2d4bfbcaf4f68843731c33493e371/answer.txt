@@ -1,0 +1,40 @@
+% COMPUTE_FLUORESCENCE_STATS Compute per-frame min, mean, and max fluorescence.
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M) computes fluorescence statistics for
+%   each frame of a movie. M is either a 3-D numeric array of shape
+%   [rows, cols, num_frames] or a character vector giving the path to an
+%   HDF5 file containing the movie.
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M, 'trim', N) optionally trims N pixels
+%   from each border of every frame before computing statistics. The default
+%   trim value is 0 (no trimming).
+%
+%   Output:
+%       F is a num_frames-by-3 single-precision array where each row
+%       corresponds to one frame and the three columns are, in order:
+%           Column 1: minimum pixel value
+%           Column 2: mean pixel value
+%           Column 3: maximum pixel value
+%       All values are computed over the interior (trimmed) pixels of each
+%       frame, cast to single precision.
+%
+%   When M is a character vector (HDF5 file path), the function reads the
+%   movie in chunks of up to 2500 frames at a time using external helpers
+%   get_movie_info, make_frame_chunks, and load_movie_from_hdf5. Progress
+%   messages are printed to the console for each chunk examined. When M is
+%   a numeric array, progress is printed every 2500 frames.
+%
+%   Prerequisites:
+%       When M is an HDF5 file path, the following helper functions must be
+%       available on the MATLAB path: get_movie_info, make_frame_chunks, and
+%       load_movie_from_hdf5.
+%
+%   Example:
+%       % Compute statistics on a small synthetic movie
+%       movie = single(rand(10, 10, 5));
+%       stats = compute_fluorescence_stats(movie, 'trim', 1);
+%       % stats is a 5-by-3 single array
+%       % Each row contains [min, mean, max] of the 8x8 interior region
+%       % of the corresponding frame.
+%       disp(size(stats))   % 5   3
+%       disp(class(stats))  % single

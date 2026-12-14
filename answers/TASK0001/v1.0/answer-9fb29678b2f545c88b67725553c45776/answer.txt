@@ -1,0 +1,53 @@
+% COMPUTE_FLUORESCENCE_STATS Compute per-frame fluorescence statistics.
+%
+%   F = compute_fluorescence_stats(M)
+%   F = compute_fluorescence_stats(M, 'trim', trim)
+%
+%   INPUTS:
+%       M   - Either a 3-D numeric movie matrix of size [rows, cols, num_frames]
+%             or a character vector specifying the path to an HDF5 file
+%             containing the movie data.
+%
+%   OPTIONAL PARAMETERS (name-value pairs):
+%       'trim' - An integer specifying the number of pixels to remove from
+%                each border of every frame before computing statistics.
+%                Default is 0 (no trimming).
+%
+%   OUTPUT:
+%       F - A num_frames-by-3 matrix of class 'single'. Each row corresponds
+%           to one frame, and the columns are ordered as:
+%               Column 1: Minimum pixel intensity
+%               Column 2: Mean pixel intensity
+%               Column 3: Maximum pixel intensity
+%
+%   DESCRIPTION:
+%       This function calculates the minimum, mean, and maximum fluorescence
+%       intensities for each frame in a movie. If 'trim' is specified, the
+%       function excludes the outermost 'trim' pixels along all four edges
+%       of each frame before computing the statistics.
+%
+%       When M is an HDF5 filename, the function processes the data in chunks
+%       (default chunk size 2500 frames) to manage memory usage. It relies on
+%       external helper functions (get_movie_info, make_frame_chunks,
+%       load_movie_from_hdf5) to handle file I/O.
+%
+%       Progress updates are printed to the console during execution.
+%
+%   EXAMPLE:
+%       % Create a dummy movie matrix (10x10 pixels, 5 frames)
+%       movie_data = rand(10, 10, 5);
+%       
+%       % Compute stats with no trimming
+%       stats_no_trim = compute_fluorescence_stats(movie_data);
+%       
+%       % Compute stats trimming 1 pixel from all borders
+%       stats_trimmed = compute_fluorescence_stats(movie_data, 'trim', 1);
+%
+%       % Verify dimensions
+%       assert(size(stats_no_trim) == [5, 3]);
+%       assert(size(stats_trimmed) == [5, 3]);
+
+% Note: The example above assumes standard MATLAB behavior. 
+% For the specific code provided, the example output values would depend on 
+% the random data generated. The structure of the output F is guaranteed 
+% to be [num_frames x 3] single precision.

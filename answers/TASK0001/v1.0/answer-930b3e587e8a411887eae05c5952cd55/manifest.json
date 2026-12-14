@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "answer_id": "answer-930b3e587e8a411887eae05c5952cd55",
+  "task": {
+    "id": "TASK0001",
+    "id_at_commit": "TASK0001",
+    "version": "v1.0",
+    "repository": "https://github.com/kimtonyhyun/local-ai-evaluation",
+    "commit": "838a8576de5b16c90be1de0c87406d909809c41dfc528656c34e2743e70c851f"
+  },
+  "grading_instructions_id": "DOC01-JUDGE-v1.0",
+  "completion": {
+    "finish_reason": "stop",
+    "truncated": false
+  },
+  "judge_file_allowlist": [
+    "answers/TASK0001/v1.0/answer-930b3e587e8a411887eae05c5952cd55/manifest.json",
+    "tasks/TASK0001/v1.0/prompt.txt",
+    "tasks/TASK0001/v1.0/source/compute_fluorescence_stats.m",
+    "tasks/TASK0001/v1.0/rubric.md",
+    "grading/TASK0001/v1.0/judge-prompt.txt",
+    "answers/TASK0001/v1.0/answer-930b3e587e8a411887eae05c5952cd55/answer.txt"
+  ],
+  "files": [
+    {
+      "role": "task_prompt",
+      "path": "tasks/TASK0001/v1.0/prompt.txt",
+      "sha256": "ad0484198847fcbbf22245adc919bf8025d677946570bbb1fbe625efd11a301a"
+    },
+    {
+      "role": "corrected_source",
+      "path": "tasks/TASK0001/v1.0/source/compute_fluorescence_stats.m",
+      "sha256": "9279aa75920a2253033eddb46594c6c74b7b7742c47f6ea5271b0ed332cf6239"
+    },
+    {
+      "role": "rubric",
+      "path": "tasks/TASK0001/v1.0/rubric.md",
+      "sha256": "c638cf0b0c5f27e78e03664c4111f37c8a32876b8221bbde1b29bcdb6a4b8b8a"
+    },
+    {
+      "role": "grading_instructions",
+      "path": "grading/TASK0001/v1.0/judge-prompt.txt",
+      "sha256": "12ba40e7016a42463ee6f09e2f3817f585c4e0153f80b185ab6357efa680c424"
+    },
+    {
+      "role": "candidate_answer",
+      "path": "answers/TASK0001/v1.0/answer-930b3e587e8a411887eae05c5952cd55/answer.txt",
+      "sha256": "c929ce1a2160a5a65ef823cb32e2b3f06b80894e0fcd13df2a7f6ecd56db00c9"
+    }
+  ]
+}

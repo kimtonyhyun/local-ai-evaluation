@@ -1,0 +1,46 @@
+% COMPUTE_FLUORESCENCE_STATS Compute per-frame fluorescence statistics (min, mean, max).
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M) computes the minimum, mean, and maximum
+%   fluorescence intensity for each frame of a movie. M can be either a
+%   numeric 3-D matrix (rows x cols x frames) or a character string giving the
+%   path to an HDF5 file containing the movie.
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M, 'trim', T) additionally removes T pixels
+%   from each border of every frame before computing statistics. T is a
+%   non-negative integer; the default is 0 (no trimming).
+%
+%   Input:
+%       M    - Numeric 3-D array (rows x cols x frames) or a char string
+%              specifying the path to an HDF5 movie file. When M is a file
+%              path, the helper functions get_movie_info, make_frame_chunks,
+%              and load_movie_from_hdf5 must be available on the MATLAB path.
+%              The HDF5 file is read in chunks of up to 2500 frames to limit
+%              memory usage.
+%       T    - (Optional) Number of border pixels to trim from each side of
+%              every frame. Default: 0.
+%
+%   Output:
+%       F    - num_frames-by-3 matrix of class single. Each row corresponds
+%              to one frame and the three columns are, in order:
+%                 Column 1: minimum intensity
+%                 Column 2: mean intensity
+%                 Column 3: maximum intensity
+%              Statistics are computed over all pixels in the (optionally
+%              trimmed) frame after conversion to single precision.
+%
+%   Console output:
+%       When M is an HDF5 file path, a timestamped message is printed for each
+%       chunk processed and a final "Done!" message. When M is a matrix, a
+%       timestamped progress message is printed every 2500 frames.
+%
+%   Example:
+%       % Compute statistics on a 64x64x10 single-precision movie with no trim
+%       movie = rand(64, 64, 10, 'single');
+%       F = compute_fluorescence_stats(movie);
+%       % F is a 10x3 single matrix; F(1,:) contains [min mean max] of frame 1
+%
+%   Example with trimming:
+%       movie = rand(64, 64, 5, 'single');
+%       F = compute_fluorescence_stats(movie, 'trim', 2);
+%       % Each frame is cropped by 2 pixels on every side before statistics
+%       % are computed, so F is a 5x3 single matrix.
