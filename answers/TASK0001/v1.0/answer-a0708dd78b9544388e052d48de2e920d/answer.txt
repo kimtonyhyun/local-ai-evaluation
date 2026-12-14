@@ -1,0 +1,42 @@
+% COMPUTE_FLUORESCENCE_STATS Compute per-frame fluorescence statistics (min, mean, max).
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M) computes the minimum, mean, and
+%   maximum fluorescence intensities for each frame of a movie. M may be
+%   either a 3-D numeric array (rows x cols x frames) or a character
+%   vector specifying the path to an HDF5 file containing the movie data.
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M, 'trim', T) additionally trims T
+%   pixels from each border of every frame before computing statistics.
+%   The default value of T is 0 (no trimming).
+%
+%   Input:
+%       M   - 3-D numeric movie array or HDF5 filename (char vector).
+%             For the HDF5 path, the file must be readable by
+%             LOAD_MOVIE_FROM_HDF5 and its dimensions must be obtainable
+%             via GET_MOVIE_INFO.
+%       T   - (optional) Number of border pixels to trim from each side
+%             of every frame. Default: 0.
+%
+%   Output:
+%       F   - num_frames-by-3 matrix of class single. Each row
+%             corresponds to one frame and the three columns are, in
+%             order: [min, mean, max] of all pixel values in that frame
+%             (after optional trimming).
+%
+%   Each frame's statistics are computed over every pixel in the frame
+%   (after any border trimming). Pixel values are cast to single
+%   precision before the min, mean, and max are taken.
+%
+%   When M is an HDF5 filename, the movie is processed in chunks of up
+%   to 2500 frames at a time using MAKE_FRAME_CHUNKS and
+%   LOAD_MOVIE_FROM_HDF5. Progress messages are printed to the console
+%   for each chunk examined. When M is a numeric array, a progress
+%   message is printed every 2500 frames. A final "Done!" message is
+%   printed when HDF5 processing completes.
+%
+%   Example:
+%       % Compute statistics on a 100x100x10 single-precision movie
+%       movie = rand(100, 100, 10, 'single');
+%       stats = compute_fluorescence_stats(movie);
+%       % stats is a 10x3 single matrix; stats(1,:) = [min, mean, max]
+%       % of movie(:,:,1)
