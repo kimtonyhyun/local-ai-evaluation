@@ -1,0 +1,341 @@
+A new lab member has a calcium movie called movie_dff.hdf5 and wants to extract candidate spatial filters and their time traces in MATLAB. Write a standalone Markdown operator guide for the supplied PCA/ICA implementation. Assume the movie loader supports this file and the recording is large enough for the example you choose.
+
+Give a short, copyable MATLAB walkthrough from movie to candidate pairs. Explain what must be on the path, where to run it, how to choose the arguments, and what to inspect before continuing from PCA to ICA. Show how to try a different spatial/temporal weighting without repeating unnecessary work.
+
+Walk through movie preprocessing and component extraction. Explain how optional filtering arguments are parsed and how mixed ICA inputs are scaled. Describe the saved files, array dimensions, component ordering and final processing. Include practical checks for memory, component counts and convergence. A colleague suggests enabling 'trim' for the end-to-end run. Would you recommend it? Trace your advice through the code. Also explain what someone with only the PCA and ICA weight files can recover.
+
+Use only the six files below. Distinguish what the code does from your recommendations and from behavior that depends on missing helpers. Do not assume unseen file formats, cite papers, change the implementation or claim to have run it. Return only the guide.
+
+### run_pca.m
+
+```matlab
+function run_pca(movie_source, varargin)
+% Runs PCA factorization of the movie provided in `movie_source`. Saves the
+% result to 'pca_(...).mat' file.
+%
+% Inputs:
+%   movie_source: Movie filename
+%   num_PCs: Number of requested PCs
+%
+% Variable input arguments:
+%   'trim': if added as an argument then the script trims pixels in the 
+%       movie that do not cross above the median of the maximum pixel 
+%       values.
+%   'medfilt': Add it as an argument to perform median-filtering on the 
+%       movie on a per-frame basis before PCA. Use input pair ('medfilt',X)
+%       to set the median filter halfwidth to X. X must be a positive 
+%       integer.
+%   num_PCs: ('num_PCs',X) input pair tells the script to manually
+%   extract X PCs.
+%
+% Example usage:
+%   run_pca('c9m7d25_dff.hdf5','trim','medfilt');
+%
+
+% Defaults
+do_trim = 0;
+do_medfilt = 0;
+medfilt_halfwidth = 1;
+autoset_num_PCs = 1;
+max_num_PCs = 1000;
+min_num_PCs = 300; 
+
+if ~isempty(varargin)
+    for k = 1:length(varargin)
+        switch lower(varargin{k})
+            case 'trim'
+                do_trim = 1;
+            case 'medfilt'
+                do_medfilt = 1;
+                if k<length(varargin)
+                    dum = varargin{k+1};
+                    if isinteger(dum)
+                        medfilt_halfwidth = dum;
+                    end
+                end
+            case 'num_pcs'
+                num_PCs = varargin{k+1};
+                autoset_num_PCs = 0;
+        end
+    end
+end
+
+fprintf('%s: Loading %s...\n', datestr(now), movie_source);
+M = load_movie(movie_source);
+[height, width, num_frames] = size(M);
+
+% Median filter the movie (optional)
+if do_medfilt
+    medfilt_neighborhood = (1+2*medfilt_halfwidth)*[1 1];
+
+    for idx_frame = 1:num_frames
+        frame = M(:,:,idx_frame);
+        M(:,:,idx_frame) = medfilt2(frame, medfilt_neighborhood);
+        if mod(idx_frame,1000)== 0
+            fprintf('%s: Median-filtered %d frames (out of %d)...\n',...
+                datestr(now),idx_frame, num_frames);
+        end
+    end
+
+    fprintf('%s: Finished median filtering!\n', datestr(now));
+end
+
+% Calculate max-projection (required for trimming and auto-setting #of PCs)
+if do_trim || autoset_num_PCs
+    max_proj = max(M,[],3);
+end
+
+% Detect local maxima in max-projection image to get an estimated maximum 
+%number of cells in the movie
+if autoset_num_PCs
+    cents = local_maxima_2D(max_proj);
+    num_PCs = size(cents,2);
+    if num_PCs>max_num_PCs        
+        fprintf('%s: Estimated # of PCs is too high(%d), overwriting it with %d...\n',...
+            datestr(now),num_PCs,max_num_PCs);
+        num_PCs = max_num_PCs;
+    elseif num_PCs<min_num_PCs
+        fprintf('%s: Estimated # of PCs is too low(%d), overwriting it with %d...\n',...
+            datestr(now),num_PCs,min_num_PCs);
+        num_PCs = min_num_PCs;
+    else
+        fprintf('%s: Extracting %d PCs...\n',...
+            datestr(now),num_PCs);
+    end        
+
+end
+
+% Reshape movie into [space x time] matrix
+num_pixels = height * width;
+M = reshape(M, num_pixels, num_frames);
+
+% Make each frame zero-mean in place
+mean_M = mean(M,1);
+M = bsxfun(@minus, M, mean_M);
+
+idx_kept = 1:num_pixels;
+if do_trim
+    idx_kept = find(max_proj(:)>median(max_proj(:)));
+    M = M(idx_kept,:);
+end
+
+% PCA
+%------------------------------------------------------------
+[filters, traces, S] = compute_pca(M, num_PCs); %#ok<*NASGU,*ASGLU>
+S = diag(S); % Save only the diagonal of S
+
+savename = sprintf('pca_n%d.mat', num_PCs);
+
+info.movie_height = height;
+info.movie_width  = width;
+info.movie_frames = num_frames;
+info.num_PCs = num_PCs; 
+
+info.trim.enabled = do_trim; 
+info.trim.idx_kept = idx_kept;
+
+info.medfilt.enabled = do_medfilt;  %#ok<*STRNU>
+info.medfilt.halfwidth = medfilt_halfwidth;
+
+save(savename, 'info', 'filters', 'traces', 'S');
+
+fprintf('%s: All done!\n', datestr(now));
+```
+
+### compute_pca.m
+
+```matlab
+function [pca_filters, pca_traces, S] = compute_pca(M, num_PCs)
+% Computes the PCA factorization of the provided movie. Note that the
+%   movie is expected to be a 2-D matrix ([num_pixels x num_frames])!
+%
+% Do not perform a write to the movie M, which would make a duplicate
+%   in memory of the potentially very large matrix.
+%
+% For understanding the logic behind these operations, the Wikipedia
+%   article on Singular Value Decomposition is recommended
+%
+% 2015 02 03 Tony Hyun Kim
+
+[num_pixels, num_frames] = size(M);
+
+% Compute the covariance matrix [time x time]
+cov_mat_size = num_frames^2 * 4 / 1024^3; % Memory size in GB
+fprintf('%s: Computing covariance matrix (%.1f GB)...\n',...
+    datestr(now), cov_mat_size);
+C = cov(M, 1);    % Normalized by num_pixels
+C = num_pixels*C; % Undo the normalization
+
+fprintf('%s: Computing temporal PCs...\n', datestr(now));
+options.issym = 'true';
+C = double(C); % Conversion needed for 'eigs'
+[pca_traces, cov_eigs] = eigs(C, num_PCs, 'LM', options);
+
+cov_eigs = diag(cov_eigs)'; % Don't need the matrix
+
+% Keep only positive eigenvalues. Just a safeguard, should not have
+% non-positive eigenvalues, unless the covariance matrix is pathological
+sieve = cov_eigs > 0;
+pca_traces = pca_traces(:, sieve);
+cov_eigs = cov_eigs(:, sieve);
+num_PCs = sum(sieve);
+clear sieve;
+
+% Singular values
+S = diag(cov_eigs.^(1/2));
+
+% Compute the corresponding spatial PCs
+fprintf('%s: Computing corresponding PC filters...\n', datestr(now));
+% M = M - repmat(mean(M,1), num_pixels, 1); % Space normalized
+pca_filters = (M * pca_traces) / S;
+
+% Perform explicit normalization of the PCA filters
+for pc_idx = 1:num_PCs
+    pca_filter = pca_filters(:,pc_idx);
+    pca_filters(:,pc_idx) = pca_filter / norm(pca_filter);
+end
+
+% Output formatting
+pca_traces  = single(pca_traces);
+pca_traces  = pca_traces';  % [num_PCs x time]
+pca_filters = pca_filters'; % [num_PCs x space]
+```
+
+### run_ica.m
+
+```matlab
+function run_ica(pca_source, num_ICs, mu)
+% Usage:
+%   run_ica('_data/pca_n500.mat', 200, 0.1); % pca_source, num_ICs, mu
+
+% Load PCA results
+pca = load(pca_source);
+
+% ICA
+%------------------------------------------------------------
+fprintf('%s: Computing ICA weights...\n', datestr(now));
+
+ica_mixed = compute_spatiotemporal_ica_input(pca.filters, pca.traces, mu);
+
+term_tol = 1e-5; % Termination tolerance
+max_iter = 750;  % Max iterations of FastICA
+ica_W = compute_ica_weights(ica_mixed, num_ICs, term_tol, max_iter)';
+
+info.type = 'ica';
+info.pca_source = pca_source;
+info.num_pairs = num_ICs;
+info.mu = mu; %#ok<*STRNU>
+
+% Save ICA results
+%------------------------------------------------------------
+timestamp = datestr(now, 'yymmdd-HHMMSS');
+icaw_savename = sprintf('icaw_%s.mat', timestamp);
+save(icaw_savename, 'info', 'ica_W'); % Save weights
+
+fprintf('%s: Computing ICA pairs (filters, traces) from weights...\n', datestr(now));
+[filters, traces] = compute_ica_pairs(pca_source, icaw_savename);
+
+% Process ICA filters
+% TODO: Additional image operations, e.g.
+%   - Separate disjoint filters into multiple ICs
+%------------------------------------------------------------
+info.ic_medfilt_halfwidth = 1;
+info.ic_threshold = 0.1;
+for k = 1:num_ICs
+    filters_k = filters(:,:,k);
+    filters_k = medfilt2(filters_k, (1+2*info.ic_medfilt_halfwidth)*[1 1]);
+    filters(:,:,k) = threshold_ic_filter(filters_k, info.ic_threshold);
+end
+
+save_rec(info, filters, traces);
+
+fprintf('%s: All done!\n', datestr(now));
+```
+
+### compute_spatiotemporal_ica_input.m
+
+```matlab
+function ica_input = compute_spatiotemporal_ica_input(pca_filters, pca_traces, mu)
+
+num_PCs = size(pca_traces,1);
+
+% Create concatenated input for spatio-temporal ICA
+if (mu == 1) % Pure temporal
+    ica_input = pca_traces;
+elseif (mu == 0) % Pure spatial
+    ica_input = pca_filters;
+else % Spatio-temporal
+    ica_input = [(1-mu)*pca_filters, mu*pca_traces];
+    for pc_idx = 1:num_PCs % Renormalize
+        ica_input_row = ica_input(pc_idx,:);
+        ica_input(pc_idx,:) = ica_input_row / sqrt(norm(ica_input_row));
+    end
+end
+```
+
+### compute_ica_weights.m
+
+```matlab
+function ica_A = compute_ica_weights(data, num_ICs, term_tol, max_iter)
+% Reference: Hyvarinen (1999), FastICA (look it up!)
+
+num_sources = size(data,1);
+num_samples = size(data,2);
+
+ica_A = orth(randn(num_sources, num_ICs)); % Random seed
+BOld = zeros(size(ica_A));
+min_abs_cos = 0;
+
+iter = 0;
+while ((1-min_abs_cos) >  term_tol)
+    iter = iter + 1;
+    if (iter > max_iter)
+        fprintf('  compute_ica_weights: Maximum iteration (%d) reached! Exiting...\n',...
+            max_iter);
+        break;
+    end
+
+    if (iter > 1)
+        interm = data'*ica_A;
+        interm = interm.^2;
+        ica_A = data*interm/num_samples;
+    end
+
+    % Symmetric orthogonalization
+    ica_A = ica_A * real(inv(ica_A' * ica_A)^(1/2));
+
+    min_abs_cos = min(abs(diag(ica_A' * BOld)));
+    BOld = ica_A;
+end
+```
+
+### compute_ica_pairs.m
+
+```matlab
+function [ica_filters, ica_traces] = compute_ica_pairs(pca_source, icaw_source)
+
+% Load PCA results
+pca = load(pca_source);
+height  = pca.info.movie_height;
+width   = pca.info.movie_width;
+
+% Load ICA weights
+load(icaw_source, 'ica_W');
+num_ICs = size(ica_W, 1);
+
+% Compute ICA pairs
+ica_traces  = ica_W*pca.traces;
+ica_filters = ica_W*pca.filters;
+
+% Format the ICA dimensions for output
+ica_traces  = ica_traces'; % [time x IC]
+ica_filters = reshape(ica_filters, num_ICs, height, width);
+ica_filters = permute(ica_filters, [2 3 1]); % [height, width, IC]
+
+% Sort ICs based on skewness
+skews = skewness(ica_traces);
+[~, sorted] = sort(skews, 'descend');
+ica_traces  = ica_traces(:,sorted); %#ok<*NASGU>
+ica_filters = ica_filters(:,:,sorted);
+clear skews sorted;
+```

@@ -1,0 +1,48 @@
+{
+  "task_id": "TASK0002",
+  "task_version": "1.0",
+  "source_repository": "kimtonyhyun/analysis",
+  "source_commit": "8169afe0e025fc683a4e28997d7e31f2dfce4d95",
+  "sources": [
+    {
+      "source_path": "pca_ica/run_pca.m",
+      "snapshot": "source/run_pca.m",
+      "sha256": "63552445243b16d4c9a180c5896acf910d05ddcfed091c994a95bc250b811d8c"
+    },
+    {
+      "source_path": "pca_ica/compute_pca.m",
+      "snapshot": "source/compute_pca.m",
+      "sha256": "69f3c23163a6633749e6e58f4bad0501a594c9dc0bc6e311b8b7961a0cccaf47"
+    },
+    {
+      "source_path": "pca_ica/run_ica.m",
+      "snapshot": "source/run_ica.m",
+      "sha256": "c67321557862b4bcea26b15eef43929bfbf125e10c2688a93c130d46d41a657d"
+    },
+    {
+      "source_path": "pca_ica/compute_spatiotemporal_ica_input.m",
+      "snapshot": "source/compute_spatiotemporal_ica_input.m",
+      "sha256": "531f0040f2485bc733a93bedafc02de621949899b467ff46fef2ae150fe2fa2b"
+    },
+    {
+      "source_path": "pca_ica/compute_ica_weights.m",
+      "snapshot": "source/compute_ica_weights.m",
+      "sha256": "d7b34b582e6d0db95eec7ca3e57881b40984c12182faba2946c2df6349bfd229"
+    },
+    {
+      "source_path": "pca_ica/compute_ica_pairs.m",
+      "snapshot": "source/compute_ica_pairs.m",
+      "sha256": "3e9571444b09e044183a2982200c809d20b26d28c5328b0b08f5d646ee3bb887"
+    }
+  ],
+  "model_input_files": [
+    "prompt.txt"
+  ],
+  "prompt_sha256": "b8513bb4d11dee9046f588ad187cc481cf716fdc11328196f36b5261b5770962",
+  "grading_instructions": "grading/TASK0002/v1.0/judge-prompt.txt",
+  "grading_instructions_sha256": "69235d621f3378dd92cf8c0cb8dd5b6bfa0dbcee2e877076c93caba7df2b2377",
+  "transformations": [
+    "Use all six .m files byte for byte. Omit the directory overview.",
+    "Start with the assignment ending in LF. For each source in listed order append LF, ### and a space, its basename, two LFs, a triple-backtick matlab opening fence and LF, the source bytes, LF, a closing triple-backtick fence and LF."
+  ]
+}
