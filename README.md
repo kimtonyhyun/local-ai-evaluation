@@ -20,6 +20,7 @@ Task packages contain the permitted model input, reviewer source, rubric, proven
 | --- | --- |
 | TASK0001 v1.0 | [answer-faedfdbfe117428da0a00b0a71943989](answers/TASK0001/v1.0/answer-faedfdbfe117428da0a00b0a71943989/README.md) |
 | TASK0001 v1.0 | [answer-0a5ceee95cd84888b6e6b9c0f05e1e40](answers/TASK0001/v1.0/answer-0a5ceee95cd84888b6e6b9c0f05e1e40/README.md) |
+| TASK0001 v1.0 | [answer-36e17d8359cd4ecfa56c5b4603436c1d](answers/TASK0001/v1.0/answer-36e17d8359cd4ecfa56c5b4603436c1d/README.md) |
 | TASK0001 v1.0 | [answer-57b9fb5ff6684460a90f2e0b572739bc](answers/TASK0001/v1.0/answer-57b9fb5ff6684460a90f2e0b572739bc/README.md) |
 | TASK0001 v1.0 | [answer-8b043b73a82f479cb46db76c864b3645](answers/TASK0001/v1.0/answer-8b043b73a82f479cb46db76c864b3645/README.md) |
 | TASK0001 v1.0 | [answer-be29d087de754ed0b353b611694ff42a](answers/TASK0001/v1.0/answer-be29d087de754ed0b353b611694ff42a/README.md) |
