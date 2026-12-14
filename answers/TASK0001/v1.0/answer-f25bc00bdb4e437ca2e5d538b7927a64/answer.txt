@@ -1,0 +1,40 @@
+% COMPUTE_FLUORESCENCE_STATS Compute per-frame min, mean, and max fluorescence statistics.
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M) computes fluorescence statistics for
+%   each frame of a movie. M can be either a 3-D numeric array (frames along
+%   the third dimension) or a character vector specifying the path to an
+%   HDF5 file containing the movie data.
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M, 'trim', T) optionally trims T pixels
+%   from each border of every frame before computing statistics. The default
+%   trim value is 0 (no trimming).
+%
+%   Inputs:
+%       M     - 3-D numeric movie array (rows x cols x frames) or a char
+%               vector giving the path to an HDF5 file. When M is a file
+%               path, the helper functions get_movie_info,
+%               make_frame_chunks, and load_movie_from_hdf5 must be
+%               available on the path.
+%       'trim'- Optional. Non-negative integer specifying the number of
+%               pixels to remove from each edge of every frame. Default: 0.
+%
+%   Output:
+%       F     - num_frames-by-3 single-precision matrix. Each row
+%               corresponds to one frame and the three columns are, in
+%               order: [min, mean, max] of all pixel values in that frame
+%               after optional trimming.
+%
+%   For each frame, every pixel within the trimmed region contributes to
+%   the statistics. Pixels are cast to single precision before computing
+%   min, mean, and max.
+%
+%   When M is an HDF5 file path, the movie is processed in chunks of up to
+%   2500 frames at a time. Progress messages are printed to the console
+%   for each chunk examined. When M is an in-memory array, a progress
+%   message is printed every 2500 frames.
+%
+%   Example:
+%       % Compute statistics on a 100x100x10 movie with no trimming
+%       movie = rand(100, 100, 10, 'single');
+%       F = compute_fluorescence_stats(movie);
+%       % F is a 10x3 single matrix; F(1,:) contains [min, mean, max] of frame 1
