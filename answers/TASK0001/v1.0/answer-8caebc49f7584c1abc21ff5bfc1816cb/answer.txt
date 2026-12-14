@@ -1,0 +1,44 @@
+% COMPUTE_FLUORESCENCE_STATS Compute per-frame min, mean, and max fluorescence.
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M) computes fluorescence statistics for
+%   each frame of a movie. M can be either a 3-D numeric array (frames along
+%   the third dimension) or a character string giving the path to an HDF5
+%   file containing the movie.
+%
+%   F = COMPUTE_FLUORESCENCE_STATS(M, 'trim', T) additionally removes T
+%   pixels from each border of every frame before computing statistics.
+%   T defaults to 0 (no trimming).
+%
+%   Input:
+%       M   - 3-D numeric movie array (rows x cols x frames) or a char
+%             vector specifying the path to an HDF5 movie file.
+%       T   - (optional) number of border pixels to trim from each side.
+%             Default is 0.
+%
+%   Output:
+%       F   - num_frames-by-3 matrix of class single. Each row corresponds
+%             to one frame; columns are [min, mean, max] of the pixel
+%             intensities in that frame after trimming.
+%
+%   For each frame, the function selects the sub-array from row (1+trim)
+%   to (end-trim) and column (1+trim) to (end-trim), converts it to single
+%   precision, and computes the minimum, mean, and maximum over all pixels.
+%
+%   When M is an HDF5 file path, the movie is processed in chunks of up to
+%   2500 frames to limit memory usage. Chunk boundaries are determined by
+%   MAKE_FRAME_CHUNKS, and each chunk is loaded via LOAD_MOVIE_FROM_HDF5.
+%   Progress messages are printed to the console during processing. When M
+%   is a matrix, progress is printed every 2500 frames.
+%
+%   Prerequisites (HDF5 path only):
+%       - GET_MOVIE_INFO must return movie dimensions as a vector whose
+%         third element is the number of frames.
+%       - MAKE_FRAME_CHUNKS must return a frame-range matrix and chunk count.
+%       - LOAD_MOVIE_FROM_HDF5 must accept the file path and a frame-range
+%         row vector and return a 3-D array of the requested frames.
+%
+%   Example:
+%       % Compute statistics on a 10x10x5 random movie with no trimming.
+%       M = rand(10, 10, 5);
+%       F = compute_fluorescence_stats(M);
+%       % F is a 5-by-3 single matrix; F(1,:) = [min, mean, max] of frame 1.
