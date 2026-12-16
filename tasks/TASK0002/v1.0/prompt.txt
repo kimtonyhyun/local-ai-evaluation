@@ -2,7 +2,7 @@ A new lab member has a calcium movie called movie_dff.hdf5 and wants to extract 
 
 Give a short, copyable MATLAB walkthrough from movie to candidate pairs. Explain what must be on the path, where to run it, how to choose the arguments, and what to inspect before continuing from PCA to ICA. Show how to try a different spatial/temporal weighting without repeating unnecessary work.
 
-Walk through movie preprocessing and component extraction. Explain how optional filtering arguments are parsed and how mixed ICA inputs are scaled. Describe the saved files, array dimensions, component ordering and final processing. Include practical checks for memory, component counts and convergence. A colleague suggests enabling 'trim' for the end-to-end run. Would you recommend it? Trace your advice through the code. Also explain what someone with only the PCA and ICA weight files can recover.
+Walk through movie preprocessing and component extraction. Explain how to use the optional median filter and how mixed ICA inputs are scaled. Describe the saved files, array dimensions, component ordering and final processing. Include practical checks for memory, component counts and convergence. Also explain what someone with only the PCA and ICA weight files can recover.
 
 Use only the six files below. Distinguish what the code does from your recommendations and from behavior that depends on missing helpers. Do not assume unseen file formats, cite papers, change the implementation or claim to have run it. Return only the guide.
 
@@ -10,54 +10,44 @@ Use only the six files below. Distinguish what the code does from your recommend
 
 ```matlab
 function run_pca(movie_source, varargin)
-% Runs PCA factorization of the movie provided in `movie_source`. Saves the
-% result to 'pca_(...).mat' file.
-%
-% Inputs:
-%   movie_source: Movie filename
-%   num_PCs: Number of requested PCs
-%
-% Variable input arguments:
-%   'trim': if added as an argument then the script trims pixels in the 
-%       movie that do not cross above the median of the maximum pixel 
-%       values.
-%   'medfilt': Add it as an argument to perform median-filtering on the 
-%       movie on a per-frame basis before PCA. Use input pair ('medfilt',X)
-%       to set the median filter halfwidth to X. X must be a positive 
-%       integer.
-%   num_PCs: ('num_PCs',X) input pair tells the script to manually
-%   extract X PCs.
+% Run PCA on a movie and save the result to pca_n<N>.mat.
+% Supply the requested number of PCs as 'num_PCs', N.
+% Add 'medfilt' for per-frame median filtering with halfwidth 1,
+% or 'medfilt', X to specify a positive integer halfwidth.
 %
 % Example usage:
-%   run_pca('c9m7d25_dff.hdf5','trim','medfilt');
-%
+%   run_pca('c9m7d25_dff.hdf5', 'num_PCs', 500, 'medfilt', 2);
 
-% Defaults
-do_trim = 0;
+num_PCs = [];
 do_medfilt = 0;
 medfilt_halfwidth = 1;
-autoset_num_PCs = 1;
-max_num_PCs = 1000;
-min_num_PCs = 300; 
 
-if ~isempty(varargin)
-    for k = 1:length(varargin)
-        switch lower(varargin{k})
-            case 'trim'
-                do_trim = 1;
-            case 'medfilt'
-                do_medfilt = 1;
-                if k<length(varargin)
-                    dum = varargin{k+1};
-                    if isinteger(dum)
-                        medfilt_halfwidth = dum;
-                    end
-                end
-            case 'num_pcs'
-                num_PCs = varargin{k+1};
-                autoset_num_PCs = 0;
-        end
+k = 1;
+while k <= numel(varargin)
+    switch lower(varargin{k})
+        case 'num_pcs'
+            if k == numel(varargin)
+                error('Missing value for num_PCs.');
+            end
+            k = k + 1;
+            validateattributes(varargin{k}, {'numeric'}, ...
+                {'scalar','real','finite','integer','positive'}, mfilename, 'num_PCs');
+            num_PCs = double(varargin{k});
+        case 'medfilt'
+            do_medfilt = 1;
+            if k < numel(varargin) && isnumeric(varargin{k+1})
+                k = k + 1;
+                validateattributes(varargin{k}, {'numeric'}, ...
+                    {'scalar','real','finite','integer','positive'}, mfilename, 'medfilt_halfwidth');
+                medfilt_halfwidth = double(varargin{k});
+            end
+        otherwise
+            error('Unknown run_pca option.');
     end
+    k = k + 1;
+end
+if isempty(num_PCs)
+    error('Specify the number of PCs using ''num_PCs'', N.');
 end
 
 fprintf('%s: Loading %s...\n', datestr(now), movie_source);
@@ -80,31 +70,6 @@ if do_medfilt
     fprintf('%s: Finished median filtering!\n', datestr(now));
 end
 
-% Calculate max-projection (required for trimming and auto-setting #of PCs)
-if do_trim || autoset_num_PCs
-    max_proj = max(M,[],3);
-end
-
-% Detect local maxima in max-projection image to get an estimated maximum 
-%number of cells in the movie
-if autoset_num_PCs
-    cents = local_maxima_2D(max_proj);
-    num_PCs = size(cents,2);
-    if num_PCs>max_num_PCs        
-        fprintf('%s: Estimated # of PCs is too high(%d), overwriting it with %d...\n',...
-            datestr(now),num_PCs,max_num_PCs);
-        num_PCs = max_num_PCs;
-    elseif num_PCs<min_num_PCs
-        fprintf('%s: Estimated # of PCs is too low(%d), overwriting it with %d...\n',...
-            datestr(now),num_PCs,min_num_PCs);
-        num_PCs = min_num_PCs;
-    else
-        fprintf('%s: Extracting %d PCs...\n',...
-            datestr(now),num_PCs);
-    end        
-
-end
-
 % Reshape movie into [space x time] matrix
 num_pixels = height * width;
 M = reshape(M, num_pixels, num_frames);
@@ -112,12 +77,6 @@ M = reshape(M, num_pixels, num_frames);
 % Make each frame zero-mean in place
 mean_M = mean(M,1);
 M = bsxfun(@minus, M, mean_M);
-
-idx_kept = 1:num_pixels;
-if do_trim
-    idx_kept = find(max_proj(:)>median(max_proj(:)));
-    M = M(idx_kept,:);
-end
 
 % PCA
 %------------------------------------------------------------
@@ -130,9 +89,6 @@ info.movie_height = height;
 info.movie_width  = width;
 info.movie_frames = num_frames;
 info.num_PCs = num_PCs; 
-
-info.trim.enabled = do_trim; 
-info.trim.idx_kept = idx_kept;
 
 info.medfilt.enabled = do_medfilt;  %#ok<*STRNU>
 info.medfilt.halfwidth = medfilt_halfwidth;

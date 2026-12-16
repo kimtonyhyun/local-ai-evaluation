@@ -7,7 +7,8 @@
     {
       "source_path": "pca_ica/run_pca.m",
       "snapshot": "source/run_pca.m",
-      "sha256": "63552445243b16d4c9a180c5896acf910d05ddcfed091c994a95bc250b811d8c"
+      "sha256": "31ba58be537f75dd2f8faa00a777ab829c6bfc0c3821385aad4b98f77446daeb",
+      "upstream_sha256": "63552445243b16d4c9a180c5896acf910d05ddcfed091c994a95bc250b811d8c"
     },
     {
       "source_path": "pca_ica/compute_pca.m",
@@ -38,11 +39,12 @@
   "model_input_files": [
     "prompt.txt"
   ],
-  "prompt_sha256": "b8513bb4d11dee9046f588ad187cc481cf716fdc11328196f36b5261b5770962",
+  "prompt_sha256": "4fbb0a8da5d38299837beb20a02e18ae9989b478ff88a15da54d33d99e9e261d",
   "grading_instructions": "grading/TASK0002/v1.0/judge-prompt.txt",
   "grading_instructions_sha256": "69235d621f3378dd92cf8c0cb8dd5b6bfa0dbcee2e877076c93caba7df2b2377",
   "transformations": [
-    "Use all six .m files byte for byte. Omit the directory overview.",
+    "Use the five other MATLAB files verbatim and omit the directory overview.",
+    "In run_pca.m require the existing num_PCs name/value pair. Remove automatic selection, projection, pixel trimming and trim metadata. Parse each option once, accept a bare medfilt flag or a positive integer halfwidth, validate both numeric values and update help and example.",
     "Start with the assignment ending in LF. For each source in listed order append LF, ### and a space, its basename, two LFs, a triple-backtick matlab opening fence and LF, the source bytes, LF, a closing triple-backtick fence and LF."
   ]
 }
