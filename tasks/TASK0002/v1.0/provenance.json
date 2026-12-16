@@ -23,7 +23,8 @@
     {
       "source_path": "pca_ica/compute_spatiotemporal_ica_input.m",
       "snapshot": "source/compute_spatiotemporal_ica_input.m",
-      "sha256": "531f0040f2485bc733a93bedafc02de621949899b467ff46fef2ae150fe2fa2b"
+      "sha256": "3b9e72f3778eddc41a6776e59a66531a7164354da9ccdd99059a4d28c4f60c66",
+      "upstream_sha256": "531f0040f2485bc733a93bedafc02de621949899b467ff46fef2ae150fe2fa2b"
     },
     {
       "source_path": "pca_ica/compute_ica_weights.m",
@@ -39,12 +40,13 @@
   "model_input_files": [
     "prompt.txt"
   ],
-  "prompt_sha256": "4fbb0a8da5d38299837beb20a02e18ae9989b478ff88a15da54d33d99e9e261d",
+  "prompt_sha256": "2a57ec80150eaace2124499b9b2c303ed4a77aee81b417ef7d8a7b5766fbb4c0",
   "grading_instructions": "grading/TASK0002/v1.0/judge-prompt.txt",
   "grading_instructions_sha256": "69235d621f3378dd92cf8c0cb8dd5b6bfa0dbcee2e877076c93caba7df2b2377",
   "transformations": [
-    "Use the five other MATLAB files verbatim and omit the directory overview.",
+    "Use the four remaining MATLAB files verbatim and omit the directory overview.",
     "In run_pca.m require the existing num_PCs name/value pair. Remove automatic selection, projection, pixel trimming and trim metadata. Parse each option once, accept a bare medfilt flag or a positive integer halfwidth, validate both numeric values and update help and example.",
+    "In compute_spatiotemporal_ica_input.m divide each mixed row by its L2 norm instead of the square root of that norm. Leave the pure spatial and temporal branches unchanged.",
     "Start with the assignment ending in LF. For each source in listed order append LF, ### and a space, its basename, two LFs, a triple-backtick matlab opening fence and LF, the source bytes, LF, a closing triple-backtick fence and LF."
   ]
 }

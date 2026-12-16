@@ -11,6 +11,6 @@ else % Spatio-temporal
     ica_input = [(1-mu)*pca_filters, mu*pca_traces];
     for pc_idx = 1:num_PCs % Renormalize
         ica_input_row = ica_input(pc_idx,:);
-        ica_input(pc_idx,:) = ica_input_row / sqrt(norm(ica_input_row));
+        ica_input(pc_idx,:) = ica_input_row / norm(ica_input_row);
     end
 end
