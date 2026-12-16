@@ -39,6 +39,7 @@ Task packages contain the permitted model input, reviewer source, rubric, proven
 | TASK0001 v1.0 | [answer-8caebc49f7584c1abc21ff5bfc1816cb](answers/TASK0001/v1.0/answer-8caebc49f7584c1abc21ff5bfc1816cb/README.md) |
 | TASK0001 v1.0 | [answer-be29d087de754ed0b353b611694ff42a](answers/TASK0001/v1.0/answer-be29d087de754ed0b353b611694ff42a/README.md) |
 | TASK0001 v1.0 | [answer-e7f46514c73d4dfbada8feab435c1ea6](answers/TASK0001/v1.0/answer-e7f46514c73d4dfbada8feab435c1ea6/README.md) |
+| TASK0002 v1.0 | [answer-6877eb6166bc46ca923e3168c7f871fc](answers/TASK0002/v1.0/answer-6877eb6166bc46ca923e3168c7f871fc/README.md) |
 
 ## Independent assessment
 
