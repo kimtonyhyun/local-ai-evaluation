@@ -7,12 +7,13 @@ Public, versioned tasks and anonymous candidate answers for independent evaluati
 | Task | Version | Purpose |
 | --- | --- | --- |
 | [TASK0001](tasks/TASK0001/v1.0/README.md) | v1.0 | Write a MATLAB help block for a fluorescence-statistics function. |
+| [TASK0002](tasks/TASK0002/v1.0/README.md) | v1.0 | Write a MATLAB operator guide for PCA/ICA cell candidate extraction across six files. |
 
 Assign the next unused four-digit task number at adoption. Keep language and category in the description. Record the version separately and never reassign an ID. Use `tasks/TASKNNNN/vX.Y/` for new releases and `answers/TASKNNNN/vX.Y/` for new packages.
 
 TASK0001 v1.0 is the existing MATLAB-DOC-01 v1.0 release. The original task commit and the unchanged rubric and grading instructions use the historical name. The task, grading and answer directories now use TASK0001. For historical links, use the commit at which they were recorded.
 
-Task packages contain the permitted model input, reviewer source, rubric, provenance, and checksums. For TASK0001, send only `prompt.txt` to the generating model; the other files are held out from that request.
+Task packages contain the permitted model input, reviewer source, rubric, provenance, and checksums. For TASK0001 and TASK0002, send only `prompt.txt` to the generating model; the other files are held out from that request.
 
 ## Anonymous answers
 
