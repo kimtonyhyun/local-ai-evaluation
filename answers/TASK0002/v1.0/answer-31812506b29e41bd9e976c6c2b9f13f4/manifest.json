@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "answer_id": "answer-31812506b29e41bd9e976c6c2b9f13f4",
+  "task": {
+    "id": "TASK0002",
+    "id_at_commit": "TASK0002",
+    "version": "v1.0",
+    "repository": "https://github.com/kimtonyhyun/local-ai-evaluation",
+    "commit": "d4d2b081f084019a01ce65ca4f409f8f4c06dd0aff539d6b857d9b37cc32bfd3"
+  },
+  "grading_instructions_id": "TASK0002-JUDGE-v1.0",
+  "completion": {
+    "finish_reason": "stop",
+    "truncated": false
+  },
+  "judge_file_allowlist": [
+    "answers/TASK0002/v1.0/answer-31812506b29e41bd9e976c6c2b9f13f4/manifest.json",
+    "tasks/TASK0002/v1.0/prompt.txt",
+    "tasks/TASK0002/v1.0/source/run_pca.m",
+    "tasks/TASK0002/v1.0/source/compute_pca.m",
+    "tasks/TASK0002/v1.0/source/run_ica.m",
+    "tasks/TASK0002/v1.0/source/compute_spatiotemporal_ica_input.m",
+    "tasks/TASK0002/v1.0/source/compute_ica_weights.m",
+    "tasks/TASK0002/v1.0/source/compute_ica_pairs.m",
+    "tasks/TASK0002/v1.0/rubric.md",
+    "grading/TASK0002/v1.0/judge-prompt.txt",
+    "answers/TASK0002/v1.0/answer-31812506b29e41bd9e976c6c2b9f13f4/answer.txt"
+  ],
+  "files": [
+    {
+      "role": "task_prompt",
+      "path": "tasks/TASK0002/v1.0/prompt.txt",
+      "sha256": "2a57ec80150eaace2124499b9b2c303ed4a77aee81b417ef7d8a7b5766fbb4c0"
+    },
+    {
+      "role": "source_snapshot",
+      "path": "tasks/TASK0002/v1.0/source/run_pca.m",
+      "sha256": "31ba58be537f75dd2f8faa00a777ab829c6bfc0c3821385aad4b98f77446daeb"
+    },
+    {
+      "role": "source_snapshot",
+      "path": "tasks/TASK0002/v1.0/source/compute_pca.m",
+      "sha256": "69f3c23163a6633749e6e58f4bad0501a594c9dc0bc6e311b8b7961a0cccaf47"
+    },
+    {
+      "role": "source_snapshot",
+      "path": "tasks/TASK0002/v1.0/source/run_ica.m",
+      "sha256": "c67321557862b4bcea26b15eef43929bfbf125e10c2688a93c130d46d41a657d"
+    },
+    {
+      "role": "source_snapshot",
+      "path": "tasks/TASK0002/v1.0/source/compute_spatiotemporal_ica_input.m",
+      "sha256": "3b9e72f3778eddc41a6776e59a66531a7164354da9ccdd99059a4d28c4f60c66"
+    },
+    {
+      "role": "source_snapshot",
+      "path": "tasks/TASK0002/v1.0/source/compute_ica_weights.m",
+      "sha256": "d7b34b582e6d0db95eec7ca3e57881b40984c12182faba2946c2df6349bfd229"
+    },
+    {
+      "role": "source_snapshot",
+      "path": "tasks/TASK0002/v1.0/source/compute_ica_pairs.m",
+      "sha256": "3e9571444b09e044183a2982200c809d20b26d28c5328b0b08f5d646ee3bb887"
+    },
+    {
+      "role": "rubric",
+      "path": "tasks/TASK0002/v1.0/rubric.md",
+      "sha256": "d528a5a0060126ee2864073082ab7ba255ce1997f54f899fbcd3a32774271fb3"
+    },
+    {
+      "role": "grading_instructions",
+      "path": "grading/TASK0002/v1.0/judge-prompt.txt",
+      "sha256": "69235d621f3378dd92cf8c0cb8dd5b6bfa0dbcee2e877076c93caba7df2b2377"
+    },
+    {
+      "role": "candidate_answer",
+      "path": "answers/TASK0002/v1.0/answer-31812506b29e41bd9e976c6c2b9f13f4/answer.txt",
+      "sha256": "0e5124fe184265c0d3fab126fb32e1525c829ddbc51840dee55d8baaa12fa88c"
+    }
+  ]
+}
