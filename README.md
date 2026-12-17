@@ -39,6 +39,22 @@ Task packages contain the permitted model input, reviewer source, rubric, proven
 | TASK0001 v1.0 | [answer-8caebc49f7584c1abc21ff5bfc1816cb](answers/TASK0001/v1.0/answer-8caebc49f7584c1abc21ff5bfc1816cb/README.md) |
 | TASK0001 v1.0 | [answer-be29d087de754ed0b353b611694ff42a](answers/TASK0001/v1.0/answer-be29d087de754ed0b353b611694ff42a/README.md) |
 | TASK0001 v1.0 | [answer-e7f46514c73d4dfbada8feab435c1ea6](answers/TASK0001/v1.0/answer-e7f46514c73d4dfbada8feab435c1ea6/README.md) |
+| TASK0002 v1.0 | [answer-6877eb6166bc46ca923e3168c7f871fc](answers/TASK0002/v1.0/answer-6877eb6166bc46ca923e3168c7f871fc/README.md) |
+| TASK0002 v1.0 | [answer-508118261eab4857b4b63406fd397211](answers/TASK0002/v1.0/answer-508118261eab4857b4b63406fd397211/README.md) |
+| TASK0002 v1.0 | [answer-31812506b29e41bd9e976c6c2b9f13f4](answers/TASK0002/v1.0/answer-31812506b29e41bd9e976c6c2b9f13f4/README.md) |
+| TASK0002 v1.0 | [answer-520be1e0d7484ffca2b9eb75200ca2ac](answers/TASK0002/v1.0/answer-520be1e0d7484ffca2b9eb75200ca2ac/README.md) |
+| TASK0002 v1.0 | [answer-36b9124bfbb44c3ba00ddfac18e5471a](answers/TASK0002/v1.0/answer-36b9124bfbb44c3ba00ddfac18e5471a/README.md) |
+| TASK0002 v1.0 | [answer-2d7806d6aaaa4942a99d38528a4f7e80](answers/TASK0002/v1.0/answer-2d7806d6aaaa4942a99d38528a4f7e80/README.md) |
+| TASK0002 v1.0 | [answer-efe44812e96d4fdaa66159238c9b45a0](answers/TASK0002/v1.0/answer-efe44812e96d4fdaa66159238c9b45a0/README.md) |
+| TASK0002 v1.0 | [answer-d7b10d41fb59423dae24b16383b02cda](answers/TASK0002/v1.0/answer-d7b10d41fb59423dae24b16383b02cda/README.md) |
+| TASK0002 v1.0 | [answer-5fcc709af1f24bf284e1045ad260536a](answers/TASK0002/v1.0/answer-5fcc709af1f24bf284e1045ad260536a/README.md) |
+| TASK0002 v1.0 | [answer-96100028cb874265a1ffc5236b6739dd](answers/TASK0002/v1.0/answer-96100028cb874265a1ffc5236b6739dd/README.md) |
+| TASK0002 v1.0 | [answer-ac5035cf64a34c6cbe871536af9db5dd](answers/TASK0002/v1.0/answer-ac5035cf64a34c6cbe871536af9db5dd/README.md) |
+| TASK0002 v1.0 | [answer-54640cee11b7441a89c58d02ff01abf5](answers/TASK0002/v1.0/answer-54640cee11b7441a89c58d02ff01abf5/README.md) |
+| TASK0002 v1.0 | [answer-56abec4c422d42c9959adef76bf2188c](answers/TASK0002/v1.0/answer-56abec4c422d42c9959adef76bf2188c/README.md) |
+| TASK0002 v1.0 | [answer-f716992b9eb341f4a869090d68b87c86](answers/TASK0002/v1.0/answer-f716992b9eb341f4a869090d68b87c86/README.md) |
+| TASK0002 v1.0 | [answer-b0467df00d0b46b6af5c19571f0471e2](answers/TASK0002/v1.0/answer-b0467df00d0b46b6af5c19571f0471e2/README.md) |
+| TASK0002 v1.0 | [answer-584db467ebff473f9d11ffed61505f63](answers/TASK0002/v1.0/answer-584db467ebff473f9d11ffed61505f63/README.md) |
 
 ## Independent assessment
 
