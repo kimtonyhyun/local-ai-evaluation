@@ -1,0 +1,208 @@
+# Operator Guide: PCA/ICA Extraction for Calcium Movies
+
+## Overview
+
+This guide walks you through extracting candidate spatial filters and their corresponding time traces from a calcium imaging movie using the supplied PCA and ICA implementation. The pipeline proceeds in two stages:
+
+1. **PCA** — reduce the movie to a set of principal components (spatial filters and temporal traces).
+2. **ICA** — rotate those components into statistically independent pairs that better isolate individual neurons.
+
+---
+
+## Files You Need on Your MATLAB Path
+
+Place all six files in a single directory (or add that directory to your path):
+
+| File | Role |
+|------|------|
+| `run_pca.m` | Top-level PCA driver |
+| `compute_pca.m` | Core PCA math (SVD via covariance eigendecomposition) |
+| `run_ica.m` | Top-level ICA driver |
+| `compute_spatiotemporal_ica_input.m` | Builds the mixed spatial/temporal matrix for ICA |
+| `compute_ica_weights.m` | FastICA weight estimation |
+| `compute_ica_pairs.m` | Applies ICA weights and formats output |
+
+You also need a working `load_movie` function that can read your `.hdf5` file and return a `[height, width, num_frames]` array. The code calls it but does not define it. Additionally, `run_ica.m` calls two helpers that are **not** among the six files listed above:
+
+- **`threshold_ic_filter`** — thresholds each ICA filter image.
+- **`save_rec`** — saves the final filter/trace pairs to disk.
+
+You must have these on your path (or stub them) before `run_ica` will complete. If they are missing, the ICA weights file (`icaw_*.mat`) will still be written, but the final processed output will not.
+
+---
+
+## Step-by-Step Walkthrough
+
+### 1. Run PCA
+
+```matlab
+% From the directory containing the six files and your movie.
+run_pca('movie_dff.hdf5', 'num_PCs', 500, 'medfilt', 2);
+```
+
+**Argument choices:**
+
+| Argument | Guidance |
+|----------|----------|
+| `movie_source` | Path to your `.hdf5` file. Must be readable by your `load_movie` implementation. |
+| `'num_PCs'` | Number of principal components to retain. Start with 300–800 for a typical field of view. More PCs preserve more signal but increase memory and runtime. |
+| `'medfilt'` (optional) | Applies a 2-D median filter to each frame before PCA. Supply a positive integer halfwidth (e.g., `2` gives a 5×5 kernel). Omit this flag entirely to skip filtering. |
+
+**What happens internally:**
+
+1. The movie is loaded as a `[height, width, num_frames]` array.
+2. If `medfilt` is enabled, each frame is median-filtered with `medfilt2` using a square kernel of side `1 + 2*halfwidth`.
+3. The movie is reshaped to `[num_pixels, num_frames]` and each frame is made zero-mean (spatial mean subtracted per time point).
+4. The temporal covariance matrix `[num_frames × num_frames]` is computed and its top `num_PCs` eigenvectors are extracted via `eigs`.
+5. Spatial filters are recovered by projecting the movie onto those eigenvectors and normalizing each filter to unit norm.
+
+**Output file:** `pca_n500.mat` (named by the number of PCs you requested). It contains:
+
+| Variable | Dimensions | Description |
+|----------|-----------|-------------|
+| `info` | struct | Movie dimensions, `num_PCs`, median-filter settings |
+| `filters` | `[num_PCs × num_pixels]` | Spatial filters (rows), each unit-norm |
+| `traces` | `[num_PCs × num_frames]` | Temporal traces (rows) |
+| `S` | `[num_PCs × 1]` (column vector) | Singular values |
+
+**Component ordering:** Components are ordered by descending eigenvalue (largest variance first).
+
+### 2. Run ICA
+
+```matlab
+run_ica('pca_n500.mat', 200, 0.5);
+% Arguments: pca_source, num_ICs, mu
+```
+
+**Argument choices:**
+
+| Argument | Guidance |
+|----------|----------|
+| `pca_source` | Path to the `.mat` file produced by `run_pca`. |
+| `num_ICs` | Number of independent components to extract. Typically fewer than `num_PCs` (e.g., 100–300 from 500 PCs). |
+| `mu` | Spatio-temporal mixing weight in `[0, 1]`. See below. |
+
+**What `mu` controls:**
+
+| Value | ICA input |
+|-------|-----------|
+| `mu = 0` | Pure spatial — ICA operates on PCA spatial filters only. |
+| `mu = 1` | Pure temporal — ICA operates on PCA temporal traces only. |
+| `0 < mu < 1` | Mixed — spatial and temporal blocks are concatenated and each row is renormalized to unit norm. A value around `0.5` balances both. |
+
+**What happens internally:**
+
+1. The PCA file is loaded.
+2. `compute_spatiotemporal_ica_input` builds the ICA input matrix according to `mu`.
+3. `compute_ica_weights` runs symmetric FastICA (up to 750 iterations, tolerance 1e-5) to produce a weight matrix `ica_W` of size `[num_ICs × num_PCs]`.
+4. The weights file `icaw_<timestamp>.mat` is saved immediately (before post-processing).
+5. `compute_ica_pairs` applies the weights to recover ICA filters and traces, reshapes filters to `[height, width, num_ICs]`, and sorts components by descending trace skewness.
+6. Each ICA filter is median-filtered (halfwidth 1) and thresholded via `threshold_ic_filter`.
+7. Final results are saved via `save_rec`.
+
+**Output files:**
+
+| File | Contents |
+|------|----------|
+| `icaw_<timestamp>.mat` | `ica_W` `[num_ICs × num_PCs]`, `info` struct |
+| Final file from `save_rec` | Processed `filters` `[height, width, num_ICs]` and `traces` `[num_frames, num_ICs]` |
+
+**Component ordering (final):** Descending skewness of the temporal trace — the most positively skewed (neuron-like) components come first.
+
+---
+
+## Trying a Different Spatial/Temporal Weighting Without Redoing PCA
+
+The PCA step is the most expensive. Once you have `pca_n500.mat`, you can re-run ICA with different `mu` values freely:
+
+```matlab
+% Reuse the same PCA result with different mixing weights
+run_ica('pca_n500.mat', 200, 0.3);
+run_ica('pca_n500.mat', 200, 0.7);
+run_ica('pca_n500.mat', 200, 1.0);  % pure temporal
+```
+
+Each call produces a new timestamped `icaw_*.mat` file. You can also apply weights from one run to a different PCA file (if you later re-run PCA with more components), as long as the number of PCs matches the weight matrix columns.
+
+---
+
+## Practical Checks
+
+### Memory
+
+The temporal covariance matrix is `[num_frames × num_frames]` in `double` precision. Estimate its size:
+
+```
+size_GB = num_frames^2 * 8 / 1024^3
+```
+
+For example, 10,000 frames → ~0.74 GB; 20,000 frames → ~3.0 GB. The code prints this estimate before computing. If your machine cannot hold this matrix, reduce `num_frames` (e.g., by temporal binning or cropping) before calling `run_pca`.
+
+### Component Count
+
+- If `num_PCs` exceeds the number of frames, `eigs` will fail or return degenerate results. Keep `num_PCs < num_frames`.
+- After PCA, inspect `S` (singular values). If the tail values are near zero, those components carry little signal and you may be wasting ICA time on them.
+
+### Convergence
+
+`compute_ica_weights` prints a warning if it hits the 750-iteration cap. If you see this message, the solution may not have converged. Options:
+
+- Reduce `num_ICs` (fewer components are easier to separate).
+- Adjust `mu` (pure spatial or temporal sometimes converges faster than mixed).
+- Increase `max_iter` in `compute_ica_weights.m` (requires editing the file).
+
+### Inspecting PCA Before ICA
+
+Before running ICA, load the PCA output and check:
+
+```matlab
+pca = load('pca_n500.mat');
+figure; plot(pca.S); xlabel('PC index'); ylabel('Singular value');
+% Look for an "elbow" — components beyond it are likely noise.
+
+figure; montage(reshape(pca.filters(1:16,:), ...
+    pca.info.movie_height, pca.info.movie_width, 16));
+% Visually confirm that early filters look like cell-shaped patterns.
+```
+
+---
+
+## Recovering Results from Weight Files Alone
+
+If you have only the PCA file and an `icaw_*.mat` file (e.g., from a previous run), you can recover the ICA pairs without re-running FastICA:
+
+```matlab
+[filters, traces] = compute_ica_pairs('pca_n500.mat', 'icaw_240101-120000.mat');
+```
+
+This applies the stored weights to the PCA filters and traces, reshapes the spatial filters to image format, and sorts by skewness. You get the same `filters` and `traces` that `run_ica` would produce *before* the median-filter/threshold post-processing step. This is useful if `threshold_ic_filter` or `save_rec` are unavailable, or if you want to apply your own post-processing.
+
+---
+
+## Summary of Saved Array Dimensions
+
+| Stage | Variable | Shape |
+|-------|----------|-------|
+| PCA output | `filters` | `[num_PCs, height*width]` |
+| PCA output | `traces` | `[num_PCs, num_frames]` |
+| PCA output | `S` | `[num_PCs, 1]` |
+| ICA weights | `ica_W` | `[num_ICs, num_PCs]` |
+| ICA pairs (pre-post-processing) | `ica_filters` | `[height, width, num_ICs]` |
+| ICA pairs (pre-post-processing) | `ica_traces` | `[num_frames, num_ICs]` |
+
+---
+
+## What the Code Does vs. What Depends on External Helpers
+
+| Aspect | Handled by the six files | Depends on external code |
+|--------|--------------------------|--------------------------|
+| Movie loading | — | `load_movie` |
+| Median filtering (PCA stage) | ✔ | — |
+| PCA decomposition | ✔ | — |
+| ICA input construction | ✔ | — |
+| FastICA weight estimation | ✔ | — |
+| ICA pair computation & sorting | ✔ | — |
+| ICA filter thresholding | — | `threshold_ic_filter` |
+| Final save | — | `save_rec` |
+
+If `threshold_ic_filter` or `save_rec` are missing, `run_ica` will error at the post-processing stage, but the `icaw_*.mat` weights file is already saved by that point and can be used with `compute_ica_pairs` independently.
